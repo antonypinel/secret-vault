@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>VSM Outbreak</title>
+<meta name="claude:search" content="A read-only dashboard for Forza Horizon 6 Rivals that treats the VSM club as a virus on the leaderboard. A small illustrated planet, split into road, street, touge, dirt, cross-country and drag zones, shows every infected world record, and each one opens with the time to beat, the car that holds it and a tune share code to copy. Outbreak map, searchable boards and a list of cures by car. Clean teal and red look.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Saira:wdth,wght@87.5,700&display=swap">
+<style>
+/* Design rules shared with Le Tour des Grands Crus. Base: Apple HIG.
+   Spacing 4 8 12 16 24 32 48 64. Type 34/40 28/36 22/28 17/24 15/20 13/20 in rem.
+   Controls 44px, 12px apart. Radius 8 (controls) 12 (surfaces). One filled button per view.
+   Widths: compact <600, medium <840, wide above. Margins 16 24 32. */
+:root{color-scheme:light dark;--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--mg:16px;--h:44px;--r1:8px;--r2:12px;
+--t34:700 2.125rem/2.5rem;--t28:700 1.75rem/2.25rem;--t22:700 1.375rem/1.75rem;--t17:400 1.0625rem/1.5rem;--t17b:600 1.0625rem/1.5rem;--t15:400 .9375rem/1.25rem;--t15b:600 .9375rem/1.25rem;--t13b:600 .8125rem/1.25rem;--f:Figtree,system-ui,sans-serif;--fd:Saira,Figtree,system-ui,sans-serif;
+--bg:light-dark(#fff,#081918);--fill:light-dark(#edf3f2,#12302d);--fill2:light-dark(#dce8e6,#1c423e);--ink:light-dark(#0c2422,#e8f3f1);--soft:light-dark(#4b6461,#a0bcb8);--line:light-dark(#d5e1df,#1f4440);
+--top:#0b3a36;--on:#fff;--on2:#c5dedb;--act:light-dark(#0b6b60,#14877a);--act2:light-dark(#085449,#1a9e8f);--link:light-dark(#0b6b60,#6fd3c5);--red:light-dark(#cf1f3f,#f0506c);--ok:light-dark(#0f8f7e,#35c4b0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@media(min-width:600px){:root{--mg:24px}}@media(min-width:840px){:root{--mg:32px}}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}html{-webkit-text-size-adjust:100%}html:has(dialog[open]){overflow:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--t17) var(--f);overflow-x:clip}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}h1{font:var(--t22) var(--fd)}h2{font:var(--t28) var(--fd)}h3{font:var(--t17b) var(--f)}
+button,input,select{font:var(--t17) var(--f);color:inherit}button{border:0;background:none;padding:0;text-align:left;cursor:pointer}a{color:var(--link)}
+:focus-visible{outline:3px solid var(--link);outline-offset:2px}.top :focus-visible,.hero :focus-visible{outline-color:#fff}
+.in{max-width:1136px;margin:auto}.band{padding:var(--s6) var(--mg)}.so{font:var(--t15) var(--f);color:var(--soft)}.num{font-variant-numeric:tabular-nums}
+.go,.alt{display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);min-height:var(--h);padding:var(--s2) var(--s4);border-radius:var(--r1);font:var(--t17b) var(--f);text-align:center}
+.go{background:var(--act);color:#fff}.go:hover{background:var(--act2)}.alt{background:var(--fill)}.alt:hover{background:var(--fill2)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.top{background:var(--top);color:var(--on);position:sticky;top:0;z-index:5}.top .in{display:flex;align-items:center;justify-content:space-between;min-height:64px;padding:0 var(--mg);max-width:1200px}
+.lo{display:flex;align-items:center;gap:var(--s2)}.lo svg{width:32px;height:32px}nav{display:flex;gap:var(--s2)}nav a{display:flex;align-items:center;min-height:var(--h);padding:0 var(--s3);border-radius:var(--r1);color:var(--on2);font:var(--t15b) var(--f);text-decoration:none}nav a[aria-current]{background:#ffffff24;color:#fff}nav svg{display:none}
+@media(max-width:839.98px){body{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}.top .in{min-height:48px}
+nav{position:fixed;inset:auto 0 0;z-index:9;gap:0;background:var(--top);padding:0 var(--s2) env(safe-area-inset-bottom,0px)}nav a{flex:1;flex-direction:column;justify-content:center;gap:var(--s1);min-height:64px;padding:0;font:var(--t13b) var(--f)}nav a[aria-current]{background:none}
+nav svg{display:block;box-sizing:content-box;width:24px;height:24px;padding:0 var(--s4);border-radius:12px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}nav a[aria-current] svg{background:#ffffff2b}}
+</style>
+<header class="top"><div class="in"><h1 class="lo"><svg viewBox="-50 -50 100 100" aria-hidden="true" id="lg"></svg>VSM Outbreak</h1><nav aria-label="Views">
+<a href="#outbreak"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.500"/><path d="M12 3v4.500M12 16.500V21M3 12h4.500M16.500 12H21M5.600 5.600l3.200 3.200M15.200 15.200l3.200 3.200M18.400 5.600l-3.200 3.200M8.800 15.200l-3.200 3.200"/></svg>Outbreak</a>
+<a href="#map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>Map</a>
+<a href="#boards"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></svg>Boards</a>
+<a href="#cures"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3l4 4M19 5l-3 3M12 6l6 6-8 8H4v-6zM9 9l3 3M7 12l2 2M4 20l-1 1"/></svg>Cures</a></nav></div></header>
+
+<style>
+.hero{background:var(--top);color:var(--on);padding-block:var(--s5)}.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:var(--s5) var(--s7);align-items:center}.hero b.n{font:700 6rem/5.500rem var(--fd);display:block}.hero h2{color:#fff;font:var(--t34) var(--fd)}.hero p{color:var(--on2);margin-top:var(--s3);max-width:44ch}
+#dish{display:block;width:100%;max-height:520px;cursor:pointer;touch-action:manipulation}#dish text{fill:#fff;font:700 18px var(--fd);letter-spacing:.3px}.tw{animation:tw 3.500s infinite}@keyframes tw{0%,60%{opacity:1}75%,90%{opacity:.2}}.sp{animation:sp 9s linear infinite;transform-box:fill-box;transform-origin:center}@keyframes sp{to{transform:rotate(360deg)}}.car{animation:car 60s linear infinite}@keyframes car{to{transform:rotate(360deg)}}.hub{animation:hub 3s ease-in-out infinite}@keyframes hub{50%{transform:scale(1.080) rotate(8deg)}}
+@media(max-width:699.98px){.hero .in{grid-template-columns:minmax(0,1fr)}.hero b.n{font:700 4rem/4rem var(--fd)}.hero h2{font:var(--t28) var(--fd)}}
+.key{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s5);font:var(--t15) var(--f)}
+.rw{display:grid;grid-template-columns:36px minmax(0,1fr) auto 8px;column-gap:var(--s3);align-items:center;width:100%;min-height:56px;padding:var(--s2) 0;border-bottom:1px solid var(--line)}.rw:hover b{text-decoration:underline}
+.rw b{display:block;font:var(--t17b) var(--f)}.rw .so{display:block}.rw .v{font:var(--t17b) var(--f);text-align:right;font-variant-numeric:tabular-nums}.rw .v small{display:block;font:var(--t15) var(--f);color:var(--soft)}
+.rw::after{content:"";width:8px;height:8px;border:solid var(--soft);border-width:0 2px 2px 0;transform:rotate(-45deg);margin-left:-4px}
+.c{display:grid;place-items:center;height:28px;border-radius:var(--s1);font:700 .9375rem/1.25rem var(--f)}.cR{background:#b5127f;color:#fff}.cS2{background:#1550c4;color:#fff}.cS1{background:#8a3fd1;color:#fff}.cA{background:#d3162f;color:#fff}.cB{background:#f58a3c;color:#2b1200}.cC{background:#f7c931;color:#2b2000}.cD{background:#4cc3e0;color:#04242c}
+.rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));column-gap:var(--s5)}
+.gr{margin-top:var(--s6)}.gh{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);align-items:center;justify-content:space-between;margin-bottom:var(--s2)}
+.cp{display:inline-flex;align-items:center;gap:var(--s2);min-height:var(--h);padding:0 var(--s4);border-radius:var(--r1);background:var(--fill);font:var(--t17b) var(--f);font-variant-numeric:tabular-nums;white-space:nowrap}.cp:hover{background:var(--fill2)}.cp svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linejoin:round}
+.nx{background:var(--fill);border-radius:var(--r2);padding:var(--s5);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:var(--s4) var(--s6);align-items:end}.nx>div{display:grid;gap:var(--s2);justify-items:start}.nx .tm{font:700 3rem/3.500rem var(--fd)}.nx .cp{background:var(--bg)}.nx .bt{display:flex;flex-wrap:wrap;gap:var(--s3);grid-column:1/-1}.nx .alt{background:var(--fill2)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:var(--s7) var(--s6);margin-top:var(--s7)}.two h2,.sec h2{margin-bottom:var(--s3)}.sec{margin-top:var(--s7)}
+.br{display:grid;grid-template-columns:7.500rem minmax(0,1fr) 3.500rem;gap:var(--s3);align-items:center;width:100%;min-height:var(--h);font:var(--t17) var(--f)}.br:hover span:first-child{text-decoration:underline}.br i{height:16px;border-radius:8px;background:var(--fill2);overflow:hidden}.br u{display:block;height:100%;background:var(--red)}.br span:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+</style>
+<main><section data-v="outbreak"><div class="hero band"><div class="in"><div><b class="n num" id="left">233</b><h2>infected records</h2><p id="ps">VSM holds 37% of the FH6 Rivals world records. The only cure is a faster lap.</p><p>Tap a virus to get its cure.</p></div><svg id="dish" viewBox="-240 -240 480 480" role="img" aria-label="A small planet split into six zones: road, street, touge, dirt, cross-country and drag. It holds 623 world records, and the 233 held by VSM are red viruses. The Boards view lists them all."></svg></div></div>
+<div class="band"><div class="in"><div class="nx" id="nx" aria-live="polite"></div><div class="sec"><h2>Strongest cures</h2><p class="so" id="cs1"></p><div class="rows" id="c6"></div><a class="alt" href="#cures" style="margin-top:16px;color:inherit;text-decoration:none">See all cures</a></div>
+<div class="two"><div><h2>Where it spreads</h2><div id="sp"></div></div><div><h2>Known strains</h2><div id="dr"></div></div></div></div></div></section>
+<style>
+.mp{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:0 var(--s6)}
+.mr{display:grid;grid-template-columns:minmax(0,1fr) repeat(7,24px);gap:var(--s1);align-items:center;width:100%;min-height:var(--h);border-bottom:1px solid var(--line);font:var(--t15b) var(--f);padding:var(--s1) 0}button.mr:hover span:first-child{text-decoration:underline}
+.mr i{height:24px;border-radius:4px;background:var(--fill2)}.mr .x{background:var(--red)}.mr .p{background:var(--red);box-shadow:inset 0 0 0 7px var(--red),inset 0 0 0 24px #fff}.mr .k{background:var(--ok)}.mh{color:var(--soft);min-height:32px;text-align:center}.mh span:first-child{text-align:left}@media(max-width:895.98px){.h2c{display:none}}
+.key span{display:inline-flex;align-items:center;gap:var(--s2)}.key .mr{display:contents}.key i{width:24px}
+</style>
+<section data-v="map" hidden><div class="band"><div class="in"><h2>Outbreak map</h2><p class="so" style="margin-top:8px">Red is a VSM record. Tap a track for its cures.</p><div id="mg"></div></div></div></section>
+<style>
+.fl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3);margin:var(--s4) 0}.fl input,.fl select{width:100%;height:var(--h);padding:0 var(--s4);border:1px solid var(--soft);border-radius:var(--r1);background:var(--bg);color:var(--ink)}.fl input{grid-column:1/-1}
+@media(min-width:840px){.fl{grid-template-columns:2fr repeat(4,1fr)}.fl input{grid-column:auto}}
+</style>
+<section data-v="boards" hidden><div class="band"><div class="in"><h2>Infected boards</h2><div class="fl"><input id="q" type="search" placeholder="Track or car" aria-label="Track or car" autocomplete="off">
+<select id="fd" aria-label="Discipline"><option value="">All disciplines</option><option value="road">Road</option><option value="street">Street</option><option value="touge">Touge</option><option value="dirt">Dirt</option><option value="cross-country">Cross-country</option></select>
+<select id="fc" aria-label="Class"><option value="">All classes</option><option>R</option><option>S2</option><option>S1</option><option>A</option><option>B</option><option>C</option><option>D</option></select>
+<select id="fp" aria-label="VSM driver"><option value="">All strains</option></select>
+<select id="fo" aria-label="Order"><option value="">By track</option><option value="1">Shortest first</option><option value="-1">Longest first</option></select></div><p class="so" id="ct" role="status"></p><div class="rows" id="bl"></div><button class="alt" id="more" style="margin-top:16px">Show more</button></div></div></section>
+
+<section data-v="cures" hidden><div class="band"><div class="in"><h2>One cure, many boards</h2><p class="so" style="margin-top:8px" id="cs"></p><div class="rows" id="cl" style="margin-top:16px"></div></div></div></section></main>
+<footer class="band"><div class="in so" style="display:grid;gap:8px;border-top:1px solid var(--line);padding-top:24px">
+<p>Records: <a href="https://fhstats.com/rivals/world-records?q=VSM">FHStats</a>, <span id="cap">31 Dec 2026</span>. Cars and tunes: <a href="https://www.fhgarage.site/en/rivals">FH Garage</a>, <span id="cd">pages collected in Dec 2026</span>. Tunes are made for a car and class, not always for that exact track.</p>
+<p>A joke between racers. VSM's records are legitimate. Fan-made, not affiliated with VSM, FHStats, FH Garage or Microsoft.</p></div></footer>
+<style>
+dialog{border:0;padding:0;margin:0 0 0 auto;width:min(560px,100%);max-width:none;height:100%;max-height:none;background:var(--bg);color:var(--ink);overscroll-behavior:contain}dialog::backdrop{background:#0009}
+dialog header{position:sticky;top:0;z-index:2;background:var(--top);color:#fff;padding:var(--s3) var(--mg);display:flex;gap:var(--s4);align-items:start}dialog header div{flex:1}dialog header p{color:var(--on2);font:var(--t15) var(--f);margin-top:var(--s1)}dialog header h2{font:var(--t22) var(--fd);outline:0}
+dialog header :focus-visible{outline-color:#fff}.ib{flex:none;width:var(--h);height:var(--h);border-radius:var(--r1);background:#ffffff24;display:grid;place-items:center}.ib svg{width:20px;height:20px;stroke:#fff;stroke-width:2;fill:none;stroke-linecap:round}
+#sb{padding:var(--s5) var(--mg) calc(var(--s6) + env(safe-area-inset-bottom,0px));display:grid;gap:var(--s5)}#sb .tm{font:700 3rem/3.500rem var(--fd)}#sb>.go,#sb>.alt{width:100%}
+.cr{display:grid;gap:var(--s2);justify-items:start;border-top:1px solid var(--line);padding-top:var(--s4)}.cr+.cr{margin-top:var(--s4)}.lk{display:flex;flex-wrap:wrap;gap:0 var(--s5)}.lk a{display:inline-flex;align-items:center;min-height:var(--h);font:var(--t15b) var(--f)}
+</style>
+<dialog id="dg" aria-labelledby="sh"><header><button class="ib" id="bk" aria-label="Back" hidden><svg viewBox="0 0 20 20"><path d="M12 4l-6 6 6 6"/></svg></button><div><h2 id="sh" tabindex="-1"></h2><p id="ss"></p></div><button class="ib" id="cx" aria-label="Close"><svg viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15"/></svg></button></header><div id="sb"></div></dialog>
+
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const PI={R:998,S2:900,S1:800,A:700,B:600,C:500,D:400},CL=Object.keys(PI),DN={road:'Road',street:'Street',touge:'Touge',dirt:'Dirt','cross-country':'Cross-country',drag:'Drag'};
+const secs=t=>{const[m,s]=t.split(':');return m*60+ +s},code=c=>c.replace(/(\d{3})(?=\d)/g,'$1 '),pl=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
+const COPY='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7h9v9H7zM13 7V4H4v9h3"/></svg>';
+let D,B=[],G=[],by={},shown=40,stack=[],pts=[],aim;
+const cp=c=>`<button class="cp" data-copy="${esc(c)}" aria-label="Copy tune code ${code(c)}">${COPY}<span>${code(c)}</span></button>`,chip=c=>`<span class="c c${c}">${c}</span>`;
+const row=(b,sub)=>`<button class="rw" data-b="${b.id}">${chip(b.c)}<span><b>${esc(b.n)}</b><span class="so">${sub??esc(D.cars[b.car])}</span></span><span class="v">${b.t}</span></button>`;
+const grow=g=>`<button class="rw" data-g="${g.k}">${chip(g.c)}<span><b>${esc(D.cars[g.car])}</b><span class="so">${g.code?'Tune '+code(g.code):'No tune listed'}</span></span><span class="v">${g.l.length}<small>${g.l.length>1?'records':'record'}</small></span></button>`;
+
+/* The mark: a virus whose core is a rev counter */
+const MARK=(c='#cf1f3f',i='#fff')=>`<g stroke="${c}" stroke-width="7" stroke-linecap="round">${[0,45,90,135,180,225,270,315].map(a=>`<path d="M0-26V-41" transform="rotate(${a})"/>`).join('')}</g><g fill="${c}">${[0,45,90,135,180,225,270,315].map(a=>`<circle cy="-42" r="6" transform="rotate(${a})"/>`).join('')}<circle r="30"/></g><path d="M-14.100 14.100A20 20 0 1 1 14.100 14.100" fill="none" stroke="${i}" stroke-width="5" stroke-linecap="round"/><path d="M0 0L9.500-9.500" stroke="${i}" stroke-width="5" stroke-linecap="round"/><circle r="4.500" fill="${i}"/>`;
+
+/* petri planet: one zone per discipline. Size = number of boards. R class near the core, D class on the edge */
+const ZONE={road:['#5d6c74','#3d4a51'],street:['#39408a','#242a63'],touge:['#2f7d6c','#1c5548'],dirt:['#a9683a','#7a4521'],'cross-country':['#6c9a3c','#486c22'],drag:['#59525f','#38323d']};
+const P=(r,a)=>`${(r*Math.cos(a)).toFixed(1)} ${(r*Math.sin(a)).toFixed(1)}`;
+const sector=(r0,r1,a,b)=>{const L=b-a>Math.PI?1:0;return`M${P(r1,a)}A${r1} ${r1} 0 ${L} 1 ${P(r1,b)}L${P(r0,b)}A${r0} ${r0} 0 ${L} 0 ${P(r0,a)}Z`};
+/* scenery stands on the rim, drawn upright with its foot at 0,0 */
+const ART={
+ pine:h=>`<path d="M0 0v${-h*.3}" stroke="#5a3a22" stroke-width="3"/><path d="M${-h*.32} ${-h*.2}L0 ${-h*.7}L${h*.32} ${-h*.2}ZM${-h*.24} ${-h*.5}L0 ${-h}L${h*.24} ${-h*.5}Z" fill="#3fa287"/>`,
+ tree:h=>`<path d="M0 0v${-h*.5}" stroke="#6b4526" stroke-width="3"/><circle cy="${-h*.68}" r="${h*.33}" fill="#8cc152"/><circle cx="${-h*.1}" cy="${-h*.78}" r="${h*.13}" fill="#b4dc80"/>`,
+ peak:(w,h)=>`<path d="M${-w/2} 1L0 ${-h}L${w/2} 1Z" fill="#4c9c89"/><path d="M0 ${-h}L${w/2} 1H${w*.08}Z" fill="#357a6a"/><path d="M${-w*.14} ${-h*.72}L0 ${-h}L${w*.14} ${-h*.72}L${w*.05} ${-h*.62}L0 ${-h*.72}L${-w*.06} ${-h*.6}Z" fill="#fff"/>`,
+ torii:()=>`<path d="M-7 0V-20M7 0V-20M-10-15H10" stroke="#ff6a3d" stroke-width="3"/><path d="M-13-23Q0-19 13-23" stroke="#ff6a3d" stroke-width="4" fill="none" stroke-linecap="round"/>`,
+ tower:(w,h,s)=>{let o=`<rect x="${-w/2}" y="${-h}" width="${w}" height="${h+1}" fill="${s%2?'#5a63bd':'#6f78d2'}"/>`;for(let y=-h+4,i=0;y<-5;y+=6)for(let x=-w/2+3;x<w/2-3;x+=5,i++)if((i*7+s)%3)o+=`<rect x="${x}" y="${y}" width="2.600" height="3.400" fill="#ffe08a"${(i*5+s)%7===0?` class="tw" style="animation-delay:${(i+s)%5*.7}s"`:''}/>`;return o},
+ stand:()=>`<path d="M-17 0V-10L-5-22H17V0Z" fill="#d8e3e6"/><path d="M-19-22H19" stroke="#ff9e2c" stroke-width="4" stroke-linecap="round"/><path d="M-10-7H14M-6-13H14" stroke="#7f949b" stroke-width="2"/>`,
+ gantry:()=>`<path d="M-18 0V-25M18 0V-25" stroke="#d8e3e6" stroke-width="3"/><rect x="-20" y="-31" width="40" height="10" fill="#fff"/>${[0,1,2,3,4,5,6,7].map(i=>`<rect x="${-20+i*5}" y="${i%2?-31:-26}" width="5" height="5" fill="#101a1c"/>`).join('')}`,
+ sign:()=>`<path d="M0 0V-14" stroke="#d8e3e6" stroke-width="2.500"/><path d="M0-27l7 7-7 7-7-7z" fill="#ffc928"/>`,
+ dune:(w,h)=>`<path d="M${-w/2} 1Q${-w*.2} ${-h*1.3} ${w*.08} ${-h}T${w/2} 1Z" fill="#cf8d54"/><path d="M${-w*.24} ${-h*.35}q${w*.14} ${-h*.2} ${w*.3} 0" stroke="#a9683a" stroke-width="2" fill="none"/>`,
+ rock:()=>`<path d="M-9 1L-6-9L2-12L9-5L10 1Z" fill="#8d6a52"/><path d="M-6-9L2-12L0-4Z" fill="#b08c72"/>`,
+ tyres:()=>`<g fill="#2a2320"><rect x="-7" y="-6" width="14" height="6" rx="3"/><rect x="-7" y="-12" width="14" height="6" rx="3"/><rect x="-7" y="-18" width="14" height="6" rx="3"/></g><path d="M-5-9H5" stroke="#ff9e2c" stroke-width="2"/>`,
+ mill:()=>`<path d="M-1.500 1L-.6-30H.6L1.500 1Z" fill="#fff"/><g transform="translate(0-30)"><g class="sp"><path d="M0 0L-1.800-6L0-15L1.500-6Z" fill="#fff"/><path d="M0 0L-1.800-6L0-15L1.500-6Z" fill="#fff" transform="rotate(120)"/><path d="M0 0L-1.800-6L0-15L1.500-6Z" fill="#fff" transform="rotate(240)"/><circle r="15" fill="none"/></g></g>`,
+ lights:()=>`<path d="M0 0V-34" stroke="#d8e3e6" stroke-width="3"/><rect x="-6" y="-37" width="12" height="27" rx="3" fill="#17131b"/>${['#ffc928','#ffc928','#3ddc84'].map((c,i)=>`<circle cy="${-31+i*7.500}" r="3" fill="${c}" class="tw" style="animation-delay:${i*.5}s"/>`).join('')}`};
+const SET={road:[[.1,'stand'],[.26,'sign'],[.42,'gantry'],[.6,'sign'],[.76,'stand'],[.93,'sign']],
+ street:[[.05,'tower',14,24,1],[.17,'tower',13,34,2],[.28,'tower',16,20,3],[.4,'tower',13,40,4],[.51,'tower',15,28,5],[.63,'tower',14,37,6],[.74,'tower',16,22,7],[.85,'tower',13,33,8],[.95,'tower',11,19,9]],
+ touge:[[.3,'peak',34,36],[.68,'peak',28,26],[.9,'torii'],[.06,'pine',18]],
+ dirt:[[.08,'rock'],[.24,'dune',46,17],[.42,'tyres'],[.58,'dune',52,22],[.76,'rock'],[.9,'dune',34,14]],
+ 'cross-country':[[.06,'tree',26],[.18,'mill'],[.3,'tree',30],[.42,'tree',21],[.55,'mill'],[.68,'tree',28],[.8,'tree',20],[.92,'mill']],drag:[[.5,'lights']]};
+/* ground texture, kept quiet so the viruses stay readable */
+const ground=(d,a,b)=>{const m=(a+b)/2,arc=(r,s)=>`<circle r="${r}" ${s}/>`;
+ if(d==='road')return[64,100,136].map(r=>arc(r,'fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="3" stroke-dasharray="14 12"')).join('');
+ if(d==='street')return[60,88,116,144].map(r=>arc(r,'fill="none" stroke="#8f9bff" stroke-opacity=".28" stroke-width="2"')).join('')+[.2,.4,.6,.8].map(t=>`<path d="M${P(30,a+(b-a)*t)}L${P(172,a+(b-a)*t)}" stroke="#8f9bff" stroke-opacity=".28" stroke-width="2"/>`).join('');
+ if(d==='touge'){let p='';for(let r=44,i=0;r<172;r+=16,i++)p+=(i?'':'M'+P(r,m))+`Q${P(r+4,i%2?a-.08:b+.08)} ${P(r+16,m)}`;return`<path d="${p}" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="5"/>`}
+ if(d==='dirt')return[56,62,96,102,140,146].map((r,i)=>arc(r,`fill="none" stroke="#5f3416" stroke-opacity=".5" stroke-width="3" stroke-dasharray="${i%4<2?'3 3':'5 3'}"`)).join('');
+ if(d==='cross-country'){let o='';for(let r=54,i=0;r<170;r+=17)for(let t=a+.1;t<b-.05;t+=16/r,i++)o+=`<path d="M${P(r+(i%3)*3,t)}l-2.500-6m2.500 6l1-7m-1 7l4-5" stroke="#3f611c" stroke-opacity=".6" stroke-width="1.500" fill="none"/>`;return o}
+ return`<path d="M${P(30,m)}L${P(172,m)}" stroke="#fff" stroke-opacity=".5" stroke-width="2" stroke-dasharray="8 6"/>`};
+
+function dish(size){const N=D.total,TAU=Math.PI*2,HUB=36,EDGE=172,start=-Math.PI/2-size.road*7/N*Math.PI;pts=[];let at=0;const W=[];
+ for(const d in DN){const k=size[d],n=k*7,a=start+at/N*TAU,b=start+(at+n)/N*TAU,m=(a+b)/2;at+=n;
+  /* rings of evenly spaced slots, kept clear of the borders */
+  const rings=s=>{const o=[];for(let r=HUB+9;r<=EDGE-7;r+=s*.9){const w=(b-a)*r-15;o.push([r,Math.max(1,Math.floor(w/s)+1),Math.max(0,w)])}return o};
+  let s=20;while(rings(s).reduce((t,x)=>t+x[1],0)<n&&s>4)s-=.1;
+  const R=rings(s);let left=R.reduce((t,x)=>t+x[1],0)-n;for(let i=0;left>0;i=(i+1)%R.length)if(R[i][1]>1){R[i][1]--;left--}
+  const w=[];for(const[r,c,wd]of R)for(let i=0;i<c;i++){const t=m+(c>1?(i/(c-1)-.5)*wd/r:0);w.push({x:r*Math.cos(t),y:r*Math.sin(t)})}
+  CL.forEach((c,j)=>{const ring=w.slice(j*k,j*k+k),bad=B.filter(x=>x.d===d&&x.c===c);bad.forEach((x,i)=>ring[Math.floor((i+.5)*k/bad.length)].b=x)});pts.push(...w);W.push({d,a,b,m,s})}
+ const deg=t=>t*180/Math.PI,up=(t,r,g)=>`<g transform="rotate(${(deg(t)+90).toFixed(1)}) translate(0 ${-r})">${g}</g>`;
+ const spk=[0,45,90,135].map(a=>`<path d="M0-6.600V6.600" transform="rotate(${a})"/>`).join('');
+ $('dish').innerHTML=`<defs><g id="vi" transform="scale(.86)"><g stroke="#fff" stroke-width="4.600" stroke-linecap="round">${spk}</g><circle r="6" fill="#fff"/><g stroke="#e0183f" stroke-width="2" stroke-linecap="round">${spk}</g><circle r="4.500" fill="#e0183f"/><circle cx="-1.300" cy="-1.400" r="1.200" fill="#ffc2cc"/></g>${W.map(w=>`<clipPath id="k-${w.d}"><path d="${sector(HUB-8,EDGE,w.a,w.b)}"/></clipPath>`).join('')}</defs>`
+ +W.map(w=>SET[w.d].map(([t,k,...x])=>up(w.a+(w.b-w.a)*t,195,ART[k](...x))).join('')).join('')
+ +W.map(w=>`<g clip-path="url(#k-${w.d})"><path d="${sector(HUB-8,EDGE,w.a,w.b)}" fill="${ZONE[w.d][0]}"/>${ground(w.d,w.a,w.b)}</g><path d="${sector(EDGE,197,w.a,w.b)}" fill="${ZONE[w.d][1]}"/>`).join('')
+ +pts.map(p=>p.b?`<use href="#vi" x="${p.x.toFixed(1)}" y="${p.y.toFixed(1)}"/>`:`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="2.200" fill="#fff" opacity=".6"/>`).join('')
+ /* borders */
+ +W.map(w=>`<path d="M${P(HUB-8,w.a)}L${P(199,w.a)}" stroke="#0b3a36" stroke-width="7"/>`).join('')+`<circle r="${EDGE}" fill="none" stroke="#0b3a36" stroke-width="3"/>`
+ /* names follow the rim, never upside down */
+ +W.map(w=>{const low=Math.sin(w.m)>.2,r=low?190:179,c=W.length&&w.d;return`<path id="r-${c}" d="${low?`M${P(r,w.b+.3)}A${r} ${r} 0 0 0 ${P(r,w.a-.3)}`:`M${P(r,w.a-.3)}A${r} ${r} 0 0 1 ${P(r,w.b+.3)}`}" fill="none"/><text${w.d==="drag"?` style="font-size:15px"`:""}><textPath href="#r-${c}" startOffset="50%" text-anchor="middle">${DN[w.d]}</textPath></text>`}).join('')
+ +`<g class="car"><g transform="translate(0-197)"><path d="M-11-2q0-5 5-5l3-5h8l4 5q4 0 4 5z" fill="#ffc928"/><path d="M-2-7l2-3h4l2 3z" fill="#17343a"/><circle cx="-6" cy="-1.500" r="2.800" fill="#101a1c"/><circle cx="7" cy="-1.500" r="2.800" fill="#101a1c"/></g></g>`
+ +`<circle r="${HUB}" fill="#0b3a36"/><g class="hub"><g transform="scale(.66)">${MARK()}</g></g><circle id="rg" r="11" fill="none" stroke="#ffc928" stroke-width="3.500" visibility="hidden"/>`}
+$('dish').onclick=e=>{const s=$('dish'),p=new DOMPoint(e.clientX,e.clientY).matrixTransform(s.getScreenCTM().inverse());let b,m=24;for(const q of pts)if(q.b){const h=Math.hypot(q.x-p.x,q.y-p.y);if(h<m){m=h;b=q.b}}if(b){target(b);open('b',b.id)}};
+
+function target(b){aim=b;const p=pts.find(p=>p.b===b),g=$('rg');if(p){g.setAttribute('cx',p.x);g.setAttribute('cy',p.y);g.setAttribute('visibility','visible')}
+ $('nx').innerHTML=`<div><h3>Purge this one</h3><h2>${esc(b.n)}</h2><p class="so">${DN[b.d]}, ${b.c} ${PI[b.c]}, held by VSM ${esc(b.p)}</p><p class="tm num">${b.t}</p></div><div><p class="so">Cure</p><h3>${esc(D.cars[b.car])}</h3>${b.code?cp(b.code):'<p class="so">No tune listed</p>'}</div><div class="bt"><button class="go" id="an">Another target</button><button class="alt" data-b="${b.id}">Details</button></div>`}
+const rnd=()=>{const l=B.filter(b=>b.code&&b!==aim);target(l[Math.floor(Math.random()*l.length)])};
+
+function home(size){const pc=Math.round(B.length/D.total*100);$('left').textContent=B.length;$('ps').textContent=`VSM holds ${pc}% of the FH6 Rivals world records. The only cure is a faster lap.`;
+ $('cs1').textContent=`Ten cars with their tunes can clean ${G.slice(0,10).reduce((a,g)=>a+g.l.length,0)} of the ${B.length} boards.`;$('c6').innerHTML=G.slice(0,6).map(grow).join('');
+ const bar=(f,v,l,n,m,t)=>`<button class="br" data-f="${f}" data-val="${esc(v)}"><span>${esc(l)}</span><i><u style="width:${n/m*100}%"></u></i><span>${t}</span></button>`;
+ $('sp').innerHTML=Object.keys(DN).map(d=>[d,B.filter(b=>b.d===d).length,size[d]*7]).sort((a,b)=>b[1]/b[2]-a[1]/a[2]).map(([d,n,m])=>n?bar('fd',d,DN[d],n,m,Math.round(n/m*100)+'%'):`<div class="br"><span>${DN[d]}</span><i></i><span>Clean</span></div>`).join('');
+ const o={};B.forEach(b=>o[b.p]=(o[b.p]||0)+1);const s=Object.entries(o).sort((a,b)=>b[1]-a[1]);$('dr').innerHTML=s.map(([p,n])=>bar('fp',p,p,n,s[0][1],n)).join('');
+ $('fp').insertAdjacentHTML('beforeend',s.map(([p,k])=>`<option value="${esc(p)}">${esc(p)} (${k})</option>`).join(''))}
+
+function map(){const tr={};for(const[d,n]of D.clean)tr[d+n]={d,n,c:{}};for(const b of B)(tr[b.d+b.n]??={d:b.d,n:b.n,s:b.s,c:{}}).c[b.c]=b;
+ const T=Object.values(tr),size={},hd=x=>`<div class="mr mh ${x}" aria-hidden="true"><span></span>${CL.map(c=>`<span>${c}</span>`).join('')}</div>`;
+ $('mg').innerHTML=Object.keys(DN).map(d=>{const l=T.filter(t=>t.d===d).sort((a,b)=>Object.keys(b.c).length-Object.keys(a.c).length||a.n.localeCompare(b.n)),n=B.filter(b=>b.d===d).length;size[d]=l.length;
+  return`<section class="gr"><div class="gh"><h3>${DN[d]}</h3><span class="so">${n?`${n} of ${l.length*7} infected`:'Clean'}</span></div><div class="mp">${hd('')+hd('h2c')}${l.map(t=>{const cells=CL.map(c=>`<i class="${t.c[c]?'x':''}"></i>`).join('');return t.s?`<button class="mr" data-t="${t.d}/${t.s}"><span>${esc(t.n)}</span>${cells}</button>`:`<div class="mr" style="color:var(--soft)"><span>${esc(t.n)}</span>${cells}</div>`}).join('')}</div></section>`}).join('');return size}
+
+function boards(){const q=$('q').value.trim().toLowerCase(),d=$('fd').value,c=$('fc').value,p=$('fp').value,o=+$('fo').value;
+ let l=B.filter(b=>(!d||b.d===d)&&(!c||b.c===c)&&(!p||b.p===p)&&(!q||(b.n+' '+D.cars[b.car]).toLowerCase().includes(q)));if(o)l=[...l].sort((a,b)=>o*(a.v-b.v));
+ $('ct').textContent=l.length?pl(l.length,'infected board'):'All clean here.';$('bl').innerHTML=l.slice(0,shown).map(b=>row(b)).join('');$('more').hidden=l.length<=shown}
+
+const SHEET={
+ b(id){const b=by[id];$('sh').textContent=b.n;$('ss').textContent=`${DN[b.d]}, ${b.c} ${PI[b.c]}`;
+  const car=(k,c,h,n)=>`<div class="cr"><div><p class="so">${h}</p><h3>${esc(D.cars[k])}</h3>${n?`<p class="so">${n}</p>`:''}</div>${c?`${cp(c)}<p class="so">Tune by ${esc(D.tunes[c])}</p>`:'<p class="so">No tune listed on FH Garage.</p>'}</div>`;
+  return`<div><p class="so">Time to beat, by VSM ${esc(b.p)}</p><p class="tm num">${b.t}</p></div><div>${car(b.car,b.code,'Cure: the record car',b.top?`Used by ${b.top} of the top 100`:'')}${b.alt?car(b.alt,b.altCode,'Alternative: the most used car',`Used by ${b.altTop} of the top 100, best rank ${b.altBest}`):''}</div>
+  <p class="lk"><a href="https://fhstats.com/rivals/${b.d}/${b.c.toLowerCase()}-${PI[b.c]}/${b.s}">Top 50 on FHStats</a><a href="https://www.fhgarage.site/en/rivals/${b.s}">Other cars on FH Garage</a></p>`},
+ t(k){const l=B.filter(b=>b.d+'/'+b.s===k);$('sh').textContent=l[0].n;$('ss').textContent=`${DN[l[0].d]}, ${pl(l.length,'infected board')}`;return`<div>${l.map(b=>row(b)).join('')}</div>`},
+ g(k){const g=G.find(g=>g.k===k);$('sh').textContent=D.cars[g.car];$('ss').textContent=`${g.c} ${PI[g.c]}, cures ${pl(g.l.length,'board')}`;return`<div class="cr" style="border:0;padding:0">${g.code?cp(g.code)+`<p class="so">Tune by ${esc(D.tunes[g.code])}</p>`:'<p class="so">No tune listed on FH Garage. Open a board to see the most used car.</p>'}</div><div>${g.l.map(b=>row(b,DN[b.d]+', VSM '+esc(b.p))).join('')}</div>`}};
+function sheet(){const[k,v]=stack.at(-1);$('sb').innerHTML=SHEET[k](v);$('bk').hidden=stack.length<2}
+function open(k,v){stack.push([k,v]);sheet();if(!$('dg').open)$('dg').showModal();$('dg').scrollTop=0;$('sh').focus({preventScroll:true})}
+$('dg').addEventListener('close',()=>{stack=[]});$('cx').onclick=()=>$('dg').close();$('bk').onclick=()=>{stack.pop();sheet()};
+$('dg').addEventListener('click',e=>{if(e.target===$('dg'))$('dg').close()});
+document.addEventListener('click',async e=>{if(e.target.closest('#an'))return rnd();const x=e.target.closest('[data-b],[data-t],[data-g],[data-f],[data-copy]');if(!x)return;const d=x.dataset;
+ if(d.copy){const s=x.querySelector('span'),o=code(d.copy);try{await navigator.clipboard.writeText(d.copy);s.textContent='Copied'}catch(_){s.textContent='Type '+o}setTimeout(()=>{s.textContent=o},1500)}
+ else if(d.f){for(const i of['q','fd','fc','fp'])$(i).value='';$(d.f).value=d.val;shown=40;boards();location.hash='boards'}
+ else if(d.b)open('b',d.b);else if(d.t)open('t',d.t);else open('g',d.g)});
+
+$('lg').innerHTML=MARK();
+const views=['outbreak','map','boards','cures'];
+function go(){const h=location.hash.slice(1),v=views.includes(h)?h:'outbreak';document.querySelectorAll('[data-v]').forEach(s=>s.hidden=s.dataset.v!==v);document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)}
+addEventListener('hashchange',go);go();
+const F=['q','fd','fc','fp','fo'],hot=window.claude?.hot;for(const i of F)$(i).addEventListener('input',()=>{shown=40;boards()});$('more').onclick=()=>{shown+=40;boards()};
+hot?.snapshot?.(()=>({f:F.map(i=>$(i).value)}));
+fetch('data.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{D=d;
+ B=d.boards.map(b=>({...b,v:secs(b.t),id:b.d+'/'+b.c+'/'+b.s}));B.forEach(b=>by[b.id]=b);
+ const g={};for(const b of B){const k=[b.car,b.c,b.code||(b.d==='dirt'||b.d==='cross-country'?'off':'none')].join('-');(g[k]??={k,car:b.car,c:b.c,code:b.code,l:[]}).l.push(b)}G=Object.values(g).sort((a,b)=>b.l.length-a.l.length||CL.indexOf(a.c)-CL.indexOf(b.c));
+ {const f=x=>new Date(x).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}),c=Object.values(d.cured||{}).filter(x=>x>'2020').sort();$('cap').textContent=f(d.captured);if(c.length)$('cd').textContent=c[0]===c.at(-1)?`pages collected ${f(c[0])}`:`pages collected ${f(c[0])} to ${f(c.at(-1))}`}
+ const size=map();dish(size);home(size);rnd();boards();$('cs').textContent=`${G.length} cures for ${B.length} boards. The number is how many VSM records the car holds.`;$('cl').innerHTML=G.map(grow).join('');
+ const back=h=>{if(h?.f){F.forEach((i,k)=>$(i).value=h.f[k]||'');boards()}};hot?.ready?hot.ready(back):back(hot?.data)
+}).catch(()=>{$('nx').innerHTML='<p>The records did not load. Reload the page.</p>'});
+}
+</script></body></html>

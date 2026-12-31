@@ -1,0 +1,527 @@
+{
+"tracks": [
+[
+"cross-country",
+"City Docks Cross Country Circuit",
+"city-docks-cross-country-circuit"
+],
+[
+"cross-country",
+"Edogawa Cross Country Circuit",
+"edogawa-cross-country-circuit"
+],
+[
+"cross-country",
+"Izu Cross Country",
+"izu-cross-country"
+],
+[
+"cross-country",
+"Legend Island Cross Country Circuit",
+"legend-island-cross-country-circuit"
+],
+[
+"cross-country",
+"Nangan Cross Country Circuit",
+"nangan-cross-country-circuit"
+],
+[
+"cross-country",
+"Naruo Cross Country Circuit",
+"naruo-cross-country-circuit"
+],
+[
+"cross-country",
+"Oka Cross Country Circuit",
+"oka-cross-country-circuit"
+],
+[
+"cross-country",
+"Ruriko-ji Cross Country",
+"ruriko-ji-cross-country"
+],
+[
+"cross-country",
+"Shimanoyama Cross Country",
+"shimanoyama-cross-country"
+],
+[
+"cross-country",
+"Shinjuku Gyoen Cross Country",
+"shinjuku-gyoen-cross-country"
+],
+[
+"cross-country",
+"Snow Forest Cross Country Circuit",
+"snow-forest-cross-country-circuit"
+],
+[
+"cross-country",
+"Soni Highlands Cross Country",
+"soni-highlands-cross-country"
+],
+[
+"cross-country",
+"Stadium Cross Country Circuit",
+"stadium-cross-country-circuit"
+],
+[
+"cross-country",
+"Takashiro Cross Country",
+"takashiro-cross-country"
+],
+[
+"cross-country",
+"Tateyama Alpine Cross Country",
+"tateyama-alpine-cross-country"
+],
+[
+"cross-country",
+"Temple Cross Country",
+"temple-cross-country"
+],
+[
+"cross-country",
+"The Titan",
+"the-titan"
+],
+[
+"cross-country",
+"Wind Farm Cross Country",
+"wind-farm-cross-country"
+],
+[
+"cross-country",
+"Yahikoyama Cross Country",
+"yahikoyama-cross-country"
+],
+[
+"dirt",
+"Airfield Trail",
+"airfield-trail"
+],
+[
+"dirt",
+"Bamboo Forest Scramble",
+"bamboo-forest-scramble"
+],
+[
+"dirt",
+"Cherry Fields Trail",
+"cherry-fields-trail"
+],
+[
+"dirt",
+"Chiheisen Scramble",
+"chiheisen-scramble"
+],
+[
+"dirt",
+"Hirosaki Scramble",
+"hirosaki-scramble"
+],
+[
+"dirt",
+"Hokubu Trail",
+"hokubu-trail"
+],
+[
+"dirt",
+"Horizon Stadium Scramble",
+"horizon-stadium-scramble"
+],
+[
+"dirt",
+"Ine Scramble",
+"ine-scramble"
+],
+[
+"dirt",
+"Ito Trail",
+"ito-trail"
+],
+[
+"dirt",
+"Kawazu Nanadaru Scramble",
+"kawazu-nanadaru-scramble"
+],
+[
+"dirt",
+"Kinkaku-ji Trail",
+"kinkaku-ji-trail"
+],
+[
+"dirt",
+"Legend Island Trail",
+"legend-island-trail"
+],
+[
+"dirt",
+"Nukabira Trail",
+"nukabira-trail"
+],
+[
+"dirt",
+"Oyashirazu Trail",
+"oyashirazu-trail"
+],
+[
+"dirt",
+"Sekibe Scramble",
+"sekibe-scramble"
+],
+[
+"dirt",
+"Sotoyama Scramble",
+"sotoyama-scramble"
+],
+[
+"dirt",
+"Sunflower Scramble",
+"sunflower-scramble"
+],
+[
+"dirt",
+"Takashiro Trail",
+"takashiro-trail"
+],
+[
+"dirt",
+"Tayaki Scramble",
+"tayaki-scramble"
+],
+[
+"dirt",
+"The Gauntlet",
+"gauntlet"
+],
+[
+"dirt",
+"Waterfall Trail",
+"waterfall-trail"
+],
+[
+"drag",
+"Horizon Festival Drag Strip",
+"horizon-festival-drag-strip"
+],
+[
+"drag",
+"Irokawa Space Center Drag Strip",
+"irokawa-space-center-drag-strip"
+],
+[
+"drag",
+"Ito Airfield Drag Strip",
+"ito-airfield-drag-strip"
+],
+[
+"road",
+"Coastline Sprint",
+"coastline-sprint"
+],
+[
+"road",
+"Daikoku Circuit",
+"daikoku-circuit"
+],
+[
+"road",
+"Edamame Circuit",
+"edamame-circuit"
+],
+[
+"road",
+"Edo Circuit",
+"edo-circuit"
+],
+[
+"road",
+"Electric Town Circuit",
+"electric-town-circuit"
+],
+[
+"road",
+"Festival Sprint",
+"festival-sprint"
+],
+[
+"road",
+"Highway Circuit",
+"highway-circuit"
+],
+[
+"road",
+"Hokubu Circuit",
+"hokubu-circuit"
+],
+[
+"road",
+"Irokawa Circuit",
+"irokawa-circuit"
+],
+[
+"road",
+"Ito Sprint",
+"ito-sprint"
+],
+[
+"road",
+"Legend Island Circuit",
+"legendary-island-circuit"
+],
+[
+"road",
+"Narai-juku Circuit",
+"narai-juku-circuit"
+],
+[
+"road",
+"Satta Sprint",
+"satta-sprint"
+],
+[
+"road",
+"Seaside Park Sprint",
+"seaside-park-sprint"
+],
+[
+"road",
+"Shikisai Sprint",
+"shikisai-sprint"
+],
+[
+"road",
+"Shimanoyama Circuit",
+"shimanoyama-circuit"
+],
+[
+"road",
+"Shimanoyama Sprint",
+"shimanoyama-sprint"
+],
+[
+"road",
+"Shirakawa Circuit",
+"shirakawa-circuit"
+],
+[
+"road",
+"Soni Circuit",
+"soni-circuit"
+],
+[
+"road",
+"Tateyama Kurobe Sprint",
+"tateyama-kurobe-sprint"
+],
+[
+"road",
+"The Colossus",
+"colossus"
+],
+[
+"road",
+"The Goliath",
+"goliath"
+],
+[
+"road",
+"Tokyo Railway Sprint",
+"tokyo-train-sprint"
+],
+[
+"road",
+"Venus Sprint",
+"venus-sprint"
+],
+[
+"road",
+"Yukimi Circuit",
+"yukimi-circuit"
+],
+[
+"street",
+"Cedar Run",
+"cedar-run"
+],
+[
+"street",
+"Daikoku Chase",
+"daikoku-chase"
+],
+[
+"street",
+"Festival Chase",
+"festival-chase"
+],
+[
+"street",
+"Hokubu Ascent",
+"hokubu-ascent"
+],
+[
+"street",
+"Kita Ine",
+"kita-ine"
+],
+[
+"street",
+"Matsumi Climb",
+"matsumi-climb"
+],
+[
+"street",
+"Minami Chase",
+"minami-chase"
+],
+[
+"street",
+"Nachi Run",
+"nachi-run"
+],
+[
+"street",
+"Norikura Descent",
+"norikura-descent"
+],
+[
+"street",
+"Okishinaimura Run",
+"okishinaimura-run"
+],
+[
+"street",
+"Rainbow Bridge Descent",
+"rainbow-bridge-descent"
+],
+[
+"street",
+"River Descent",
+"river-descent"
+],
+[
+"street",
+"Shimanoyama Charge",
+"shimanoyama-charge"
+],
+[
+"street",
+"Shuto Charge",
+"shuto-charge"
+],
+[
+"street",
+"Sunflower Charge",
+"sunflower-charge"
+],
+[
+"street",
+"Tokyo City Docks Charge",
+"tokyo-city-docks-charge"
+],
+[
+"touge",
+"Arashiyama Takao",
+"arashiyama-takao"
+],
+[
+"touge",
+"Bandai Azuma",
+"bandai-azuma"
+],
+[
+"touge",
+"Hakone Nanamagari",
+"hakone-nanamagari"
+],
+[
+"touge",
+"Mt. Haruna",
+"mt-haruna"
+],
+[
+"touge",
+"Norikura Skyline",
+"norikura-skyline"
+]
+],
+"cars": {
+"2020 Lotus Evija FE": "evija",
+"1994 Mazda MX-5 Miata FE": "mx5",
+"2024 Koenigsegg Gemera": "gemera",
+"1985 Toyota Sprinter Trueno FE": "ae",
+"1962 Peel P50": "p50",
+"1970 Honda S800": "s800",
+"2018 Lotus Exige WTAC": "exige",
+"1990 Alfa Romeo SE 048SP": "alfa",
+"1991 Mazda #55 787B": "787",
+"1991 Honda Beat": "beat",
+"2003 Toyota Celica SS II": "cel",
+"1993 Nissan #32 Skyline WTAC": "gtr",
+"2005 Mitsubishi #1 Lancer Evo Time Attack": "evo",
+"2018 Exomotive Exocet XP-5": "exo",
+"1990 Mitsubishi #269 Minicab": "mini",
+"2021 Sierra Cars 700R": "sierra",
+"1984 Honda City E II": "city",
+"1992 Honda NSX-R": "nsx",
+"2023 Acura Integra": "int",
+"2008 Mazda Furai": "furai",
+"1972 Reliant Supervan III": "sup",
+"2004 Maserati MC12": "mc12",
+"2005 Ford GT": "gt",
+"2013 Wuling Sunshine S FE": "wul",
+"1989 Nissan Silvia K's": "sil",
+"1989 Nissan S-Cargo FE": "scargo",
+"1969 Dodge Charger Daytona": "charger",
+"1988 Chevrolet Monte Carlo SS": "monte",
+"1974 Toyota Celica GT": "c74",
+"2024 Chevrolet Camaro ZL1": "camaro",
+"1968 Ford Mustang GT 2+2": "must",
+"1932 Ford De Luxe Coupe": "ford",
+"1965 Shelby Cobra Daytona": "cobra",
+"2020 Lamborghini Essenza SCV12": "essenza",
+"2021 McLaren 620R": "620",
+"1986 Honda Civic Si": "civ",
+"2001 Acura Integra Type R": "itr",
+"1993 Nissan 240SX": "240",
+"1990 Honda #19 CRX WTAC": "crx",
+"2020 Ford Super Duty F-450": "f450",
+"1999 Dodge Viper GTS ACR FE": "viper",
+"2020 Lotus Evija Forza Edition": "evija",
+"1994 Mazda MX-5 Miata Forza Edition": "mx5",
+"1985 Toyota Sprinter Trueno GT Apex Forza Edition": "ae",
+"2018 Lotus Scura Motorsports Exige WTAC": "exige",
+"1991 Mazda #55 Mazda 787B": "787",
+"2003 Toyota Celica Sport Specialty II": "cel",
+"1993 Nissan #32 Skyline WTAC 'Xtreme GTR'": "gtr",
+"2005 Mitsubishi #1 Sierra Sierra Enterprises Lancer Evolution Time Attack": "evo",
+"2018 Exomotive Exocet Sport V8 XP-5": "exo",
+"1990 Mitsubishi #269 Attacking the Clock Racing Minicab Time Attack": "mini",
+"2021 SIERRA Cars 700R": "sierra",
+"2023 Acura Integra A-Spec": "int",
+"2013 Wuling Sunshine S Forza Edition": "wul",
+"1989 Nissan S-Cargo Forza Edition": "scargo",
+"1969 Dodge Charger Daytona HEMI": "charger",
+"1988 Chevrolet Monte Carlo Super Sport": "monte",
+"1968 Ford Mustang GT 2+2 Fastback": "must",
+"1932 Ford De Luxe Five-Window Coupe": "ford",
+"1965 Shelby Cobra Daytona Coupe": "cobra",
+"1990 Honda #19 101 Motorsport CRX WTAC": "crx",
+"2020 Ford Super Duty F-450 DRW PLATINUM": "f450",
+"1999 Dodge Viper GTS ACR Forza Edition": "viper",
+"Mazda MX-5 FE '94": "mx5",
+"1985 Toyota Sprinter FE": "ae",
+"1970 Honda S 800": "s800",
+"2018 Lotus 00 Exige WTA": "exige",
+"1991 Mazda 55 787 B": "787",
+"1962 Peel P 50": "p50",
+"1993 Nissan 32 Skyline WTA": "gtr",
+"2021 Sierra Cars 00 700 R": "sierra",
+"1984 Honda City": "city",
+"2020 Wuling Hongguang SFE": "wul",
+"1989 Nissan Silvia Ks": "sil",
+"1990 Honda 19 CRX WTA": "crx",
+"Dodge Viper FE '99": "viper"
+}
+}
