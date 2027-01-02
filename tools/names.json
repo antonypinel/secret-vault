@@ -417,6 +417,11 @@
 ],
 [
 "street",
+"The Marathon",
+"the-marathon"
+],
+[
+"street",
 "Tokyo City Docks Charge",
 "tokyo-city-docks-charge"
 ],
@@ -522,6 +527,7 @@
 "2020 Wuling Hongguang SFE": "wul",
 "1989 Nissan Silvia Ks": "sil",
 "1990 Honda 19 CRX WTA": "crx",
-"Dodge Viper FE '99": "viper"
+"Dodge Viper FE '99": "viper",
+"1964 Datsun Baby": "datsun"
 }
 }
